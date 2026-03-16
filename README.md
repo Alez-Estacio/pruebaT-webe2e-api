@@ -1,42 +1,42 @@
-# Ejercicio de Automatizacion - E2E y API
+# Test Automation Exercise - E2E and API
 
-Este repositorio contiene la resolución de dos ejercicios de automatización de pruebas:
-uno de pruebas E2E sobre una interfaz web y otro de pruebas sobre servicios REST API.
+This repository contains the solution to two test automation exercises:
+one covering E2E testing on a web interface and another covering REST API service testing.
 
 ---
 
-## Estructura del Repositorio
+## Repository Structure
 
 ```
 pruebaT-webe2e-api/
-├── PruebaT-demo-cypress/       Pruebas E2E - SauceDemo (Cypress)
-└── PruebaT-karate-petstore/    Pruebas API - Petstore REST (Karate DSL)
+├── PruebaT-demo-cypress/       E2E Tests - SauceDemo (Cypress)
+└── PruebaT-karate-petstore/    API Tests - Petstore REST (Karate DSL)
 ```
 
 ---
 
-## Proyecto 1 — Pruebas E2E con Cypress
+## Project 1 — E2E Testing with Cypress
 
-**Sitio bajo prueba:** [https://www.saucedemo.com](https://www.saucedemo.com)
+**Application under test:** [https://www.saucedemo.com](https://www.saucedemo.com)
 
-Automatización del flujo completo de compra en la tienda SauceDemo.
+End-to-end automation of the full purchase flow on SauceDemo.
 
-### Escenarios cubiertos
+### Scenarios Covered
 
-- Autenticacion con usuario estandar (`standard_user / secret_sauce`)
-- Agregar dos productos al carrito
-- Visualizar el carrito
-- Completar el formulario de datos de compra
-- Confirmar la orden hasta el mensaje "Thank you for your order!"
+- Login with standard user (`standard_user / secret_sauce`)
+- Add two products to the cart
+- View the cart
+- Complete the purchase form
+- Confirm the order until "Thank you for your order!"
 
-### Stack
+### Tech Stack
 
-| Tecnologia | Version |
+| Technology | Version |
 |------------|---------|
 | Node.js    | 18+     |
 | Cypress    | 13+     |
 
-### Ejecucion
+### How to Run
 
 ```bash
 cd PruebaT-demo-cypress
@@ -44,44 +44,44 @@ npm install
 npm test
 ```
 
-El reporte HTML se genera en `cypress/reports/`.
+HTML report is generated in `cypress/reports/`.
 
 ---
 
-## Proyecto 2 — Pruebas API con Karate DSL
+## Project 2 — API Testing with Karate DSL
 
-**API bajo prueba:** [https://petstore.swagger.io](https://petstore.swagger.io)
+**API under test:** [https://petstore.swagger.io](https://petstore.swagger.io)
 
-Pruebas automatizadas sobre los endpoints REST de la PetStore.
+Automated tests for the PetStore REST API endpoints.
 
-### Escenarios cubiertos
+### Scenarios Covered
 
-| Paso | Operacion | Endpoint |
+| Step | Operation | Endpoint |
 |------|-----------|----------|
-| 1 | Agregar una mascota a la tienda | POST /pet |
-| 2 | Consultar la mascota por ID | GET /pet/{id} |
-| 3 | Actualizar nombre y estatus a "sold" | PUT /pet |
-| 4 | Consultar mascotas por estatus | GET /pet/findByStatus?status=sold |
+| 1 | Add a pet to the store | POST /pet |
+| 2 | Retrieve the pet by ID | GET /pet/{id} |
+| 3 | Update name and status to "sold" | PUT /pet |
+| 4 | Search pets by status | GET /pet/findByStatus?status=sold |
 
-### Stack
+### Tech Stack
 
-| Tecnologia | Version |
+| Technology | Version |
 |------------|---------|
 | Java       | 22+     |
 | Karate DSL | 1.5.1   |
 | Maven      | 3.x     |
 
-### Ejecucion
+### How to Run
 
 ```bash
 cd PruebaT-karate-petstore
 mvn clean test
 ```
 
-El reporte HTML se genera en `target/karate-reports/karate-summary.html`.
+HTML report is generated in `target/karate-reports/karate-summary.html`.
 
 ---
 
-## Autor
+## Author
 
 **Alezander Estacio** — [github.com/Alez-Estacio](https://github.com/Alez-Estacio)

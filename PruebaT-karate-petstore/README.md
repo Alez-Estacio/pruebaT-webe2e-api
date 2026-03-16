@@ -1,28 +1,28 @@
 # Karate Petstore API Tests
 
-Suite de pruebas automatizadas con Karate DSL para la API publica [Petstore](https://petstore.swagger.io).
-Cubre los 4 escenarios requeridos por el ejercicio: agregar, consultar por ID, actualizar y consultar por estatus.
+Automated API test suite using Karate DSL for the public [Petstore API](https://petstore.swagger.io).
+Covers the 4 required exercise scenarios: add, retrieve by ID, update, and search by status.
 
 ---
 
-## Stack Tecnologico
+## Tech Stack
 
-| Tecnologia  | Version | Uso                        |
+| Technology  | Version | Purpose                    |
 |-------------|---------|----------------------------|
-| Java        | 22      | Lenguaje base              |
-| Karate DSL  | 1.5.1   | Framework de pruebas API   |
-| JUnit 5     | 5.10.2  | Motor de ejecucion         |
-| Maven       | 3.x     | Gestion de dependencias    |
+| Java        | 22      | Base language              |
+| Karate DSL  | 1.5.1   | API testing framework      |
+| JUnit 5     | 5.10.2  | Test execution engine      |
+| Maven       | 3.x     | Dependency management      |
 
 ---
 
-## Requisitos
+## Requirements
 
-- Java 22 o superior
+- Java 22 or higher
 - Apache Maven 3.x
-- Conexion a internet (la API es publica, no requiere autenticacion)
+- Internet connection (public API, no authentication required)
 
-Verificar instalacion:
+Verify your installation:
 
 ```bash
 java -version
@@ -31,7 +31,7 @@ mvn -version
 
 ---
 
-## Estructura del Proyecto
+## Project Structure
 
 ```
 karate-petstore/
@@ -39,24 +39,24 @@ karate-petstore/
 └── src/
     └── test/
         ├── java/
-        │   └── PetstoreRunner.java        Runner JUnit 5
+        │   └── PetstoreRunner.java        JUnit 5 runner
         └── resources/
-            ├── karate-config.js           Configuracion global (baseUrl)
+            ├── karate-config.js           Global configuration (baseUrl)
             ├── data/
-            │   └── pets.json              Datos de prueba
+            │   └── pets.json              Test data
             └── pet/
-                ├── add_pet.feature        Escenarios POST
-                ├── get_pet.feature        Escenarios GET
-                ├── update_pet.feature     Escenarios PUT
-                ├── delete_pet.feature     Escenarios DELETE
-                └── pet_flow.feature       Flujo E2E completo (4 pasos del ejercicio)
+                ├── add_pet.feature        POST scenarios
+                ├── get_pet.feature        GET scenarios
+                ├── update_pet.feature     PUT scenarios
+                ├── delete_pet.feature     DELETE scenarios
+                └── pet_flow.feature       Full E2E flow (4 exercise steps)
 ```
 
 ---
 
-## Configuracion
+## Configuration
 
-La URL base esta centralizada en `karate-config.js`:
+The base URL is defined in `karate-config.js`:
 
 ```javascript
 function fn() {
@@ -67,17 +67,17 @@ function fn() {
 }
 ```
 
-No se requiere configuracion adicional.
+No additional configuration is required.
 
 ---
 
-## Ejecutar Pruebas
+## Running Tests
 
 ```bash
 mvn clean test
 ```
 
-El reporte HTML se genera automaticamente en:
+The HTML report is automatically generated at:
 
 ```
 target/karate-reports/karate-summary.html
@@ -85,58 +85,58 @@ target/karate-reports/karate-summary.html
 
 ---
 
-## Escenarios Cubiertos
+## Scenarios Covered
 
-### Flujo E2E — pet_flow.feature
+### E2E Flow — pet_flow.feature
 
-Cubre los 4 pasos requeridos por el ejercicio en un unico escenario encadenado:
+Covers the 4 required exercise steps in a single chained scenario:
 
-| Paso | Operacion                    | Endpoint                          | Validacion                          |
-|------|------------------------------|-----------------------------------|-------------------------------------|
-| 1    | Agregar mascota              | POST /pet                         | status 200, match id, name, status  |
-| 2    | Consultar por ID             | GET /pet/{id}                     | status 200, match id y name         |
-| 3    | Actualizar nombre y estatus  | PUT /pet                          | status 200, match name = nueva, status = sold |
-| 4    | Consultar por estatus        | GET /pet/findByStatus?status=sold | status 200, response es array, cada elemento con status sold |
+| Step | Operation | Endpoint | Validation |
+|------|-----------|----------|------------|
+| 1 | Add a pet to the store | POST /pet | status 200, match id, name, status |
+| 2 | Retrieve the pet by ID | GET /pet/{id} | status 200, match id and name |
+| 3 | Update name and status to "sold" | PUT /pet | status 200, match updated name and sold status |
+| 4 | Search pets by status | GET /pet/findByStatus?status=sold | status 200, array of pets with sold status |
 
-### Por Operacion
+### By Operation
 
 **POST — add_pet.feature**
 
-| Escenario                             | Validacion                          |
-|---------------------------------------|-------------------------------------|
-| Agregar mascota exitosamente          | status 200, match nombre y estatus  |
-| Verificar ID generado                 | response.id == numerico             |
-| Agregar mascota con status pending    | match status y nombre               |
-| Agregar mascota con status sold       | match id exacto                     |
+| Scenario | Validation |
+|----------|------------|
+| Add a pet successfully | status 200, match name and status |
+| Verify generated ID | response.id is a number |
+| Add pet with status pending | match status and name |
+| Add pet with status sold | match exact id |
 
 **GET — get_pet.feature**
 
-| Escenario                             | Validacion                          |
-|---------------------------------------|-------------------------------------|
-| Consultar por ID dinamico             | match id exacto                     |
-| Buscar por status available           | match each con status available     |
-| Buscar por status pending             | response es array                   |
-| Buscar por status sold                | response es array                   |
-| ID inexistente                        | status 404, message es string       |
+| Scenario | Validation |
+|----------|------------|
+| Retrieve pet by dynamic ID | exact id match |
+| Search by status available | match each with available status |
+| Search by status pending | response is array |
+| Search by status sold | response is array |
+| Non-existing ID | status 404, message is string |
 
 **PUT — update_pet.feature**
 
-| Escenario                             | Validacion                          |
-|---------------------------------------|-------------------------------------|
-| Actualizar nombre y estatus           | match nombre y status               |
-| Cambiar status a pending              | match status y id                   |
-| Verificar campos requeridos           | match response contains campos      |
+| Scenario | Validation |
+|----------|------------|
+| Update name and status | match name and status |
+| Change status to pending | match status and id |
+| Verify required response fields | match response contains fields |
 
 **DELETE — delete_pet.feature**
 
-| Escenario                             | Validacion                          |
-|---------------------------------------|-------------------------------------|
-| Crear y eliminar mascota              | status 200 en ambas llamadas        |
-| Eliminar ID inexistente               | status 404                          |
+| Scenario | Validation |
+|----------|------------|
+| Create and delete a pet | status 200 on both calls |
+| Delete non-existing pet | status 404 |
 
 ---
 
-## Resultados
+## Results
 
 ```
 Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
@@ -144,3 +144,7 @@ BUILD SUCCESS
 ```
 
 ---
+
+## Author
+
+**Alezander Estacio** — [github.com/Alez-Estacio](https://github.com/Alez-Estacio)
