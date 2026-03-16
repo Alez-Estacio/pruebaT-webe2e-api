@@ -1,0 +1,71 @@
+CONCLUSIONES DEL EJERCICIO - PRUEBAS DE API PETSTORE
+======================================================
+Fecha: Marzo 2026
+Herramienta: Karate DSL 1.5.1 + JUnit 5 + Maven
+
+
+HALLAZGOS
+---------
+
+1. COMPORTAMIENTO DE LA API
+   - La API de Petstore (https://petstore.swagger.io/v2) es una API publica RESTful
+     que implementa operaciones CRUD sobre recursos: pet, store y user.
+   - Los endpoints de mascota responden correctamente a los metodos POST, GET, PUT y DELETE.
+   - La API devuelve status HTTP 200 en operaciones exitosas de creacion, consulta y actualizacion.
+   - Para IDs inexistentes, la API devuelve correctamente status 404 con mensaje descriptivo.
+
+2. PRUEBA: AGREGAR MASCOTA (POST /pet)
+   - La API acepta el cuerpo JSON con campos: id, name, status y photoUrls.
+   - El campo photoUrls es requerido para una respuesta valida; omitirlo puede causar fallos.
+   - El ID enviado en el request es respetado en la respuesta, lo que permite identificar
+     la mascota en pruebas subsiguientes sin depender de un ID generado dinamicamente.
+   - Se valido que el status y el nombre son devueltos correctamente en la respuesta.
+
+3. PRUEBA: CONSULTAR POR ID (GET /pet/{id})
+   - La busqueda por ID es exacta y devuelve el objeto completo de la mascota.
+   - Si el ID no existe, la API devuelve 404 con un mensaje de tipo string en el campo "message".
+   - Se verifico que el ID, nombre y status de la mascota coinciden con los datos enviados
+     en la creacion.
+
+4. PRUEBA: ACTUALIZAR MASCOTA (PUT /pet)
+   - La actualizacion requiere enviar el objeto completo, incluyendo el ID de la mascota.
+   - Se confirmo que el nombre y el status se actualizan correctamente.
+   - Al actualizar el status a "sold", la mascota queda disponible para ser encontrada
+     mediante la busqueda por estatus.
+
+5. PRUEBA: CONSULTAR POR ESTATUS (GET /pet/findByStatus?status=sold)
+   - El endpoint retorna un array de mascotas con el estatus solicitado.
+   - Se valido que cada elemento del array contiene un ID numerico y el status "sold".
+   - La API permite consultar multiples estatus: available, pending, sold.
+
+6. KARATE DSL COMO HERRAMIENTA DE PRUEBAS
+   - Karate DSL permite redactar pruebas en lenguaje Gherkin (BDD) sin necesidad de
+     codigo Java adicional para assertions o manejo de JSON.
+   - La reutilizacion de variables entre pasos dentro del mismo escenario es directa
+     usando la instruccion "def".
+   - Los reportes HTML generados automaticamente facilitan la revision de resultados.
+   - La integracion con Maven y JUnit 5 permite ejecutar pruebas desde la linea de comandos
+     sin configuracion adicional.
+
+7. LIMITACIONES OBSERVADAS
+   - La API publica es compartida entre todos los usuarios, por lo que los datos pueden
+     ser modificados por pruebas de terceros entre ejecuciones.
+   - No hay mecanismo de autenticacion, lo que la hace adecuada solo para pruebas funcionales
+     basicas, no para pruebas de seguridad.
+   - Los IDs fijos en los feature files pueden colisionar con datos existentes en el servidor,
+     lo que en algunos casos genera resultados inesperados en el GET por ID.
+
+
+CONCLUSIONES GENERALES
+----------------------
+
+- El proyecto demuestra la viabilidad de Karate DSL para automatizar pruebas de API REST
+  de manera clara, legible y mantenible.
+- Los 4 escenarios requeridos por el ejercicio (agregar, consultar por ID, actualizar y
+  consultar por estatus) fueron implementados y verificados exitosamente.
+- El flujo E2E (pet_flow.feature) consolida los 4 pasos en un unico escenario encadenado,
+  lo que representa el caso de uso real de la aplicacion.
+- La estructura del proyecto (separacion por feature files, datos externos en JSON,
+  configuracion centralizada) es escalable para proyectos de mayor complejidad.
+- Se recomienda para proyectos reales incorporar variables de entorno para la URL base
+  y gestionar IDs de forma dinamica para evitar conflictos entre ejecuciones.

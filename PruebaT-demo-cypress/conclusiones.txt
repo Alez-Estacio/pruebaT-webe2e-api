@@ -1,0 +1,37 @@
+================================================================================
+  CONCLUSIONES Y HALLAZGOS - PRUEBA E2E FLUJO DE COMPRA SAUCEDEMO
+================================================================================
+
+OBJETIVO
+--------
+Automatizar el flujo de compra en https://www.saucedemo.com/:
+  1. Autenticarse con usuario estándar y contraseña salsa secreta
+  2. Agregar dos productos al carrito
+  3. Visualizar el carrito
+  4. Completar el formulario de compra
+  5. Finalizar la compra hasta la confirmación: "Thank you for your order!" (Gracias por su pedido)
+
+--------------------------------------------------------------------------------
+HALLAZGOS
+--------------------------------------------------------------------------------
+  • SauceDemo usa credenciales en inglés (standard_user / secret_sauce),
+    equivalentes a usuario estándar y salsa secreta del enunciado.
+
+  • La página es estable para E2E: selectores data-test consistentes y
+    flujo login → inventario → carrito → checkout → confirmación predecible.
+
+  • Se usó patrón Page Object (LoginPage, HomePage, CartPage, CheckOutPage) y
+    localizadores en locators.json para mantenibilidad.
+
+  • La selección de 2 productos es dinámica (muestra aleatoria del inventario)
+    para no depender de productos fijos.
+
+--------------------------------------------------------------------------------
+CONCLUSIONES
+--------------------------------------------------------------------------------
+  • El flujo solicitado está cubierto por flujoCompraE2E.cy.js con Cypress.
+
+  • El proyecto queda listo para empaquetar (código, reportes, readme y
+    conclusiones) y subir a un repositorio público en GitHub.
+
+================================================================================

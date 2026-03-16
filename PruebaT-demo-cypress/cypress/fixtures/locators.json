@@ -1,0 +1,22 @@
+{
+  "loginPage": {
+    "txtusername": "[data-test=\"username\"]",
+    "txtpassword": "[data-test=\"password\"]",
+    "loginBtn": "[data-test=\"login-button\"]"
+  },
+  "cartPage": {
+    "inventoryItemName": ".inventory_item_name",
+    "inventoryItems": ".inventory_item",
+    "shoppingCartBadge": "[data-test=\"shopping-cart-badge\"]",
+    "shoppingCartLink": ".shopping_cart_link",
+    "checkoutBtn": "[data-test=\"checkout\"]"
+  },
+  "checkoutPage": {
+    "firstName": "[data-test=\"firstName\"]",
+    "lastName": "[data-test=\"lastName\"]",
+    "postalCode": "[data-test=\"postalCode\"]",
+    "continueBtn": "[data-test=\"continue\"]",
+    "finishBtn": "[data-test=\"finish\"]",
+    "completeHeader": ".complete-header"
+  }
+}
